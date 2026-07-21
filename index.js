@@ -1,39 +1,53 @@
 const express = require('express');
+const { calculateFine, isValidBookCode } = require('./book');
+
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
+
+const studentProfile = {
+  mensaje: 'Biblioteca Digital ESPE',
+  estudiante: 'Juanito Pérez',
+  nrc: 'NRC-12345',
+  correo: 'juanito.perez@espe.edu.ec',
+};
 
 app.use(express.json());
 
 app.get('/', (req, res) => {
-    res.status(200).json({
-        mensaje: 'CI/CD Funcionando correctamente',
-        servicio: 'API Express desplegada en Vercel'
-    });
+  res.status(200).json(studentProfile);
 });
 
-app.get('/saludo/:nombre', (req, res) => {
-    const { nombre } = req.params;
-    res.status(200).json({
-        mensaje: `Hola, bienvenido usuario ${nombre}`,
-        estado: 'API disponible'
-    });
+app.get('/book/:code', (req, res) => {
+  const { code } = req.params;
+
+  if (!isValidBookCode(code)) {
+    return res.status(400).json({ error: 'Código de libro inválido' });
+  }
+
+  return res.status(200).json({
+    code,
+    title: `Libro ${code}`,
+    available: true,
+  });
 });
 
-app.get('/suma', (req, res) => {
-    const numero1 = Number(req.query.numero1);
-    const numero2 = Number(req.query.numero2);
+app.get('/fine', (req, res) => {
+  const daysLate = Number(req.query.daysLate);
 
-    if (Number.isNaN(numero1) || Number.isNaN(numero2)) {
-        return res.status(400).json({ error: 'Los parámetros numero1 y numero2 deben ser numéricos' });
-    }
+  if (!Number.isFinite(daysLate) || daysLate < 0) {
+    return res.status(400).json({ error: 'daysLate debe ser un número mayor o igual a 0' });
+  }
 
-    res.status(200).json({
-        numero1,
-        numero2,
-        resultado: numero1 + numero2
-    });
+  return res.status(200).json({
+    daysLate,
+    fine: calculateFine(daysLate),
+  });
 });
 
-app.listen(PORT, ()=>{
+if (require.main === module) {
+  app.listen(PORT, () => {
     console.log(`Servidor escuchando en: http://localhost:${PORT}`);
-});
+  });
+}
+
+module.exports = app;

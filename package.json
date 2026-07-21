@@ -1,16 +1,21 @@
 {
-  "name": "lab6",
+  "name": "library-api-juanito",
   "version": "1.0.0",
-  "description": "",
+  "description": "API REST para la Biblioteca Digital ESPE",
   "main": "index.js",
   "scripts": {
     "start": "node index.js",
-    "test": "jest",
-    "lint": "eslint"
+    "test": "node ./node_modules/jest/bin/jest.js --coverage",
+    "lint": "node ./node_modules/eslint/bin/eslint.js ."
   },
-  
-  "keywords": [],
-  "author": "",
+  "keywords": [
+    "library",
+    "express",
+    "jest",
+    "eslint",
+    "vercel"
+  ],
+  "author": "Juanito Pérez",
   "license": "ISC",
   "dependencies": {
     "express": "^5.2.1"
