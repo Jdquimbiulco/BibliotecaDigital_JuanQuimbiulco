@@ -6,9 +6,9 @@ const PORT = process.env.PORT || 3000;
 
 const studentProfile = {
   mensaje: 'Biblioteca Digital ESPE',
-  estudiante: 'Juanito Pérez',
-  nrc: 'NRC-12345',
-  correo: 'juanito.perez@espe.edu.ec',
+  estudiante: 'Juan QUimbiulco',
+  nrc: '30730',
+  correo: 'juan.quimbiulco@espe.edu.ec',
 };
 
 app.use(express.json());

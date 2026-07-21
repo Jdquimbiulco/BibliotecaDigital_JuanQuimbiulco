@@ -1,7 +1,7 @@
 {
-  "name": "library-api-juanito",
+  "name": "biblioteca-digital-juan-quimbiulco",
   "version": "1.0.0",
-  "description": "API REST para la Biblioteca Digital ESPE",
+  "description": "API REST de la Biblioteca Digital - Juan QUimbiulco",
   "main": "index.js",
   "scripts": {
     "start": "node index.js",
@@ -15,7 +15,7 @@
     "eslint",
     "vercel"
   ],
-  "author": "Juanito Pérez",
+  "author": "Juan QUimbiulco",
   "license": "ISC",
   "dependencies": {
     "express": "^5.2.1"

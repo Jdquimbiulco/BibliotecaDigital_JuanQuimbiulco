@@ -1,4 +1,4 @@
-name: library-api-juanito CI/CD
+name: Biblioteca Digital Juan QUimbiulco CI/CD
 
 on:
   push:

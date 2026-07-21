@@ -1,5 +1,8 @@
 export default [
 	{
+		ignores: ['coverage/**', 'node_modules/**', '.vercel/**'],
+	},
+	{
 		files: ['**/*.js'],
 		languageOptions: {
 			ecmaVersion: 'latest',
