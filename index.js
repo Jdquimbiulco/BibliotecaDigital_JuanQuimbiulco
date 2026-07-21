@@ -21,7 +21,7 @@ app.get('/book/:code', (req, res) => {
   const { code } = req.params;
 
   if (!isValidBookCode(code)) {
-    return res.status(400).json({ error: 'Código de libro inválido' });
+    return res.status(400).json({ error: 'Código de libro inválido ingresar un codigo valido' });
   }
 
   return res.status(200).json({
